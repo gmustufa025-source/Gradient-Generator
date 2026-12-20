@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradient Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 Gradient Generator</h1>
+    <p class="subtitle">Apna pasandeeda gradient banao aur copy karo</p>
+
+    <!-- Preview Box -->
+    <div class="preview" id="preview">
+      <span id="previewText">Your Gradient Preview</span>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="color-box">
+        <label>Color 1</label>
+        <input type="color" id="color1" value="#ff6b6b">
+        <span id="code1">#ff6b6b</span>
+      </div>
+
+      <div class="color-box">
+        <label>Color 2</label>
+        <input type="color" id="color2" value="#4ecdc4">
+        <span id="code2">#4ecdc4</span>
+      </div>
+
+      <div class="direction-box">
+        <label>Direction</label>
+        <select id="direction">
+          <option value="to right">Left → Right</option>
+          <option value="to left">Right → Left</option>
+          <option value="to bottom">Top → Bottom</option>
+          <option value="to top">Bottom → Top</option>
+          <option value="to bottom right">Top Left → Bottom Right ↘</option>
+          <option value="to bottom left">Top Right → Bottom Left ↙</option>
+          <option value="135deg">135° Diagonal</option>
+          <option value="45deg">45° Diagonal</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btns">
+      <button class="btn random" onclick="randomGradient()">🎲 Random</button>
+      <button class="btn reverse" onclick="reverseGradient()">⇄ Reverse</button>
+      <button class="btn copy" onclick="copyCSS()">📋 Copy CSS</button>
+    </div>
+
+    <!-- CSS Output -->
+    <div class="output">
+      <p id="cssCode">background: linear-gradient(to right, #ff6b6b, #4ecdc4);</p>
+    </div>
+
+    <!-- Presets -->
+    <h3>🔥 Popular Presets</h3>
+    <div class="presets">
+      <div class="preset" style="background: linear-gradient(to right, #ff9966, #ff5e62)" onclick="setPreset('#ff9966','#ff5e62')"></div>
+      <div class="preset" style="background: linear-gradient(to right, #667eea, #764ba2)" onclick="setPreset('#667eea','#764ba2')"></div>
+      <div class="preset" style="background: linear-gradient(to right, #f093fb, #f5576c)" onclick="setPreset('#f093fb','#f5576c')"></div>
+      <div class="preset" style="background: linear-gradient(to right, #4facfe, #00f2fe)" onclick="setPreset('#4facfe','#00f2fe')"></div>
+      <div class="preset" style="background: linear-gradient(to right, #43e97b, #38f9d7)" onclick="setPreset('#43e97b','#38f9d7')"></div>
+      <div class="preset" style="background: linear-gradient(to right, #fa709a, #fee140)" onclick="setPreset('#fa709a','#fee140')"></div>
+      <div class="preset" style="background: linear-gradient(to right, #30cfd0, #330867)" onclick="setPreset('#30cfd0','#330867')"></div>
+      <div class="preset" style="background: linear-gradient(to right, #a8c0ff, #3f2b96)" onclick="setPreset('#a8c0ff','#3f2b96')"></div>
+    </div>
+
+    <p id="toast">Copied! ✅</p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
